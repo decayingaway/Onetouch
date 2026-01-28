@@ -1,0 +1,128 @@
+name:                onetouch-claims
+version:             0.1.0.0
+synopsis:            HIPAA-compliant claims processing API
+description:         One Touch Claims - Secure claims processing with PHI protection
+license:             BSD3
+author:              One Touch Claims Team
+maintainer:          team@onetouchclaims.com
+category:            Web
+extra-source-files:
+- README.md
+
+dependencies:
+- base >= 4.14 && < 5
+- aeson >= 2.0
+- text >= 1.2
+- bytestring >= 0.10
+- time >= 1.9
+- uuid >= 1.3
+- mtl >= 2.2
+- transformers >= 0.5
+- servant >= 0.19
+- servant-server >= 0.19
+- warp >= 3.3
+- wai >= 3.2
+- wai-cors >= 0.2
+- wai-extra >= 3.1
+- persistent >= 2.14
+- persistent-sqlite >= 2.13
+- persistent-postgresql >= 2.14
+- esqueleto >= 3.5
+- monad-logger >= 0.3
+- resource-pool >= 0.4
+- cryptonite >= 0.30
+- memory >= 0.18
+- base64-bytestring >= 1.2
+- jose >= 0.10
+- password >= 3.0
+- http-types >= 0.12
+- cookie >= 0.4
+- vault >= 0.3
+- fast-logger >= 3.1
+- unliftio >= 0.2
+# HTMX/HTML templating
+- lucid2 >= 0.0.20230706
+- lucid
+- wai-app-static >= 3.1
+- file-embed >= 0.0.15
+- directory >= 1.3
+- http-media >= 0.8
+- servant-lucid
+- http-api-data >= 0.5
+
+default-extensions:
+- OverloadedStrings
+- DeriveGeneric
+- DerivingStrategies
+- GeneralizedNewtypeDeriving
+- StandaloneDeriving
+- TypeOperators
+- DataKinds
+- FlexibleContexts
+- FlexibleInstances
+- MultiParamTypeClasses
+- ScopedTypeVariables
+- TypeFamilies
+- GADTs
+- RecordWildCards
+- LambdaCase
+- TemplateHaskell
+- QuasiQuotes
+
+ghc-options:
+- -Wall
+- -Wcompat
+- -Widentities
+- -Wincomplete-record-updates
+- -Wincomplete-uni-patterns
+- -Wmissing-export-lists
+- -Wmissing-home-modules
+- -Wpartial-fields
+- -Wredundant-constraints
+
+library:
+  source-dirs: src
+  exposed-modules:
+  - App
+  - Config
+  - Api.Routes
+  - Api.Types
+  - Api.Auth
+  - Api.Claims
+  - Database.Models
+  - Database.Schema
+  - Auth.Session
+  - Auth.Password
+  - Crypto.PHI
+  - Audit.Log
+  - Views.Layout
+  - Views.Pages.Login
+  - Views.Pages.Dashboard
+  - Views.Pages.Claims
+  - Views.Components.Navbar
+  - Views.Htmx
+
+executables:
+  onetouch-claims-exe:
+    main:                Main.hs
+    source-dirs:         app
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - onetouch-claims
+
+tests:
+  onetouch-claims-test:
+    main:                Spec.hs
+    source-dirs:         test
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - onetouch-claims
+    - hspec >= 2.10
+    - hspec-wai >= 0.11
+    - QuickCheck >= 2.14

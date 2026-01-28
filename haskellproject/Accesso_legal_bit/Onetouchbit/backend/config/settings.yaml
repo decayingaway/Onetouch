@@ -1,0 +1,99 @@
+# One Touch Claims Configuration
+# Environment-specific settings should override these defaults
+
+# Server settings
+server:
+  host: "127.0.0.1"
+  port: 8080
+
+# Database settings (SQLite for development)
+database:
+  # For development: sqlite
+  # For production: postgresql
+  type: "sqlite"
+  connection_string: "onetouch.db"
+  pool_size: 10
+
+# Session settings (HIPAA-compliant defaults)
+session:
+  # Idle timeout in seconds (15 minutes for claimants)
+  idle_timeout_seconds: 900
+  # Absolute timeout in seconds (8 hours max)
+  absolute_timeout_seconds: 28800
+  # Warning before timeout in seconds (2 minutes)
+  warning_before_seconds: 120
+  # Cookie settings
+  cookie_name: "__Host-onetouch-session"
+  cookie_secure: true
+  cookie_http_only: true
+  cookie_same_site: "strict"
+
+# Rate limiting
+rate_limit:
+  # Authenticated users: requests per minute
+  authenticated_rpm: 100
+  # Authentication endpoints: attempts per 15 minutes
+  auth_attempts_per_15min: 5
+  # File uploads per hour
+  uploads_per_hour: 10
+
+# File upload settings
+uploads:
+  # Max file size in bytes (10MB for images)
+  max_image_size_bytes: 10485760
+  # Max file size in bytes (50MB for voice)
+  max_voice_size_bytes: 52428800
+  # Max total uploads per claim
+  max_uploads_per_claim: 20
+  # Allowed image types
+  allowed_image_types:
+    - "image/jpeg"
+    - "image/png"
+    - "image/webp"
+  # Allowed voice types
+  allowed_voice_types:
+    - "audio/wav"
+    - "audio/mp3"
+    - "audio/mpeg"
+    - "audio/ogg"
+
+# Security settings
+security:
+  # Password requirements
+  min_password_length: 12
+  require_uppercase: true
+  require_lowercase: true
+  require_numbers: true
+  require_symbols: true
+  # Password history (prevent reuse of last N passwords)
+  password_history_count: 12
+  # Argon2id parameters
+  argon2_memory_cost: 65536
+  argon2_time_cost: 3
+  argon2_parallelism: 4
+
+# Audit logging
+audit:
+  # Enable audit logging
+  enabled: true
+  # Log PHI access
+  log_phi_access: true
+  # Retention period in days (6 years = 2190 days)
+  retention_days: 2190
+
+# CORS settings (development)
+cors:
+  allowed_origins:
+    - "http://localhost:5173"
+    - "http://localhost:3000"
+  allowed_methods:
+    - "GET"
+    - "POST"
+    - "PUT"
+    - "DELETE"
+    - "OPTIONS"
+  allowed_headers:
+    - "Content-Type"
+    - "Authorization"
+    - "X-CSRF-Token"
+    - "X-Request-ID"
